@@ -37,7 +37,7 @@ function updateBook() {
   });
 
   prevButton.disabled = currentPage === 0;
-  nextButton.disabled = currentPage === pages.length - 1;
+  nextButton.disabled = false;
   nextButton.textContent = currentPage === pages.length - 1 ? "♥" : "→";
 }
 
