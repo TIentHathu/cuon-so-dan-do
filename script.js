@@ -3,6 +3,15 @@ const prevButton = document.querySelector("#prevButton");
 const nextButton = document.querySelector("#nextButton");
 const dotsContainer = document.querySelector("#dots");
 const book = document.querySelector(".book");
+const passwordModal = document.querySelector("#passwordModal");
+const passwordForm = document.querySelector("#passwordForm");
+const passwordInput = document.querySelector("#passwordInput");
+const passwordError = document.querySelector("#passwordError");
+const passwordClose = document.querySelector("#passwordClose");
+const proposalResult = document.querySelector("#proposalResult");
+const proposalClose = document.querySelector("#proposalClose");
+
+const PROPOSAL_PASSWORD = "29102006";
 
 let currentPage = 0;
 let isTurning = false;
@@ -53,7 +62,57 @@ function goToPage(targetIndex) {
 }
 
 prevButton.addEventListener("click", () => goToPage(currentPage - 1));
-nextButton.addEventListener("click", () => goToPage(currentPage + 1));
+nextButton.addEventListener("click", () => {
+  if (currentPage === pages.length - 1) {
+    openPasswordModal();
+  } else {
+    goToPage(currentPage + 1);
+  }
+});
+
+function openPasswordModal() {
+  passwordError.textContent = "";
+  passwordInput.value = "";
+  passwordModal.classList.add("open");
+  passwordModal.setAttribute("aria-hidden", "false");
+  window.setTimeout(() => passwordInput.focus(), 100);
+}
+
+function closePasswordModal() {
+  passwordModal.classList.remove("open");
+  passwordModal.setAttribute("aria-hidden", "true");
+  passwordError.textContent = "";
+}
+
+function closeProposal() {
+  proposalResult.classList.remove("open");
+  proposalResult.setAttribute("aria-hidden", "true");
+}
+
+passwordClose.addEventListener("click", closePasswordModal);
+proposalClose.addEventListener("click", closeProposal);
+
+passwordModal.addEventListener("click", (event) => {
+  if (event.target === passwordModal) closePasswordModal();
+});
+
+proposalResult.addEventListener("click", (event) => {
+  if (event.target === proposalResult) closeProposal();
+});
+
+passwordForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (passwordInput.value !== PROPOSAL_PASSWORD) {
+    passwordError.textContent = "Mật khẩu chưa đúng, thử lại nha";
+    passwordInput.select();
+    return;
+  }
+
+  closePasswordModal();
+  proposalResult.classList.add("open");
+  proposalResult.setAttribute("aria-hidden", "false");
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") goToPage(currentPage + 1);

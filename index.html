@@ -104,6 +104,28 @@
     </nav>
   </main>
 
+  <div class="password-modal" id="passwordModal" aria-hidden="true">
+    <div class="password-dialog" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+      <button class="modal-close" id="passwordClose" type="button" aria-label="Đóng">×</button>
+      <div class="modal-heart" aria-hidden="true">♥</div>
+      <h2 id="passwordTitle">Nhập mật khẩu</h2>
+      <p>Chỉ người anh thương mới biết nè</p>
+      <form id="passwordForm">
+        <input id="passwordInput" type="password" inputmode="numeric" autocomplete="off" aria-label="Mật khẩu" placeholder="Mật khẩu" required>
+        <p class="password-error" id="passwordError" aria-live="polite"></p>
+        <button class="unlock-button" type="submit">Mở trái tim ♥</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="proposal-result" id="proposalResult" aria-hidden="true">
+    <div class="proposal-card">
+      <div class="proposal-heart" aria-hidden="true">♥</div>
+      <h2>Em đồng ý cưới anh nhé</h2>
+      <button class="modal-close proposal-close" id="proposalClose" type="button" aria-label="Đóng">×</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
