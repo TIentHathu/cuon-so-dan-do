@@ -119,13 +119,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") goToPage(currentPage - 1);
 });
 
-document.querySelectorAll(".phone-link").forEach((phoneLink) => {
-  phoneLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    window.location.href = phoneLink.href;
-  });
-});
-
 let touchStartX = 0;
 
 book.addEventListener("touchstart", (event) => {
